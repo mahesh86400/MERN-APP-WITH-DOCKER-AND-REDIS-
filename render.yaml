@@ -29,12 +29,17 @@ services:
     buildCommand: npm --prefix client install && npm --prefix client run build
     staticPublishPath: ./client/dist
     envVars:
+      - key: VITE_API_URL
+        value: /api/v1
       - key: VITE_BACKEND_HOST
         fromService:
           type: web
           name: mernapp-backend
           property: host
     routes:
+      - type: rewrite
+        source: /api/v1/*
+        destination: https://mernapp-backend-xgsh.onrender.com/api/v1/*
       - type: rewrite
         source: /*
         destination: /index.html
