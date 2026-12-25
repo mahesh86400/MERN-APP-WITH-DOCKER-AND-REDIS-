@@ -24,9 +24,13 @@ redisClient.on("error", (error) => {
 const app = express();
 const port = process.env.PORT || 3000;
 const configuredClientUrl = process.env.CLIENT_URL || "http://localhost:5173";
-const clientUrl = configuredClientUrl.startsWith("http")
-  ? configuredClientUrl
-  : `https://${configuredClientUrl}`;
+const cleanClientUrl = configuredClientUrl
+  .replace(/^https?:\/\//, "")
+  .replace(/\/$/, "");
+const clientHost = cleanClientUrl.includes(".")
+  ? cleanClientUrl
+  : `${cleanClientUrl}.onrender.com`;
+const clientUrl = `https://${clientHost}`;
 
 let initializationPromise;
 
