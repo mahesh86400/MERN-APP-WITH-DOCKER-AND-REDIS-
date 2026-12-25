@@ -8,7 +8,6 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import PublicNavbar from "@/components/PublicNavbar";
 
 // Information displayed in the feature cards below the hero section.
 const features = [
@@ -179,8 +178,6 @@ const FeaturesSection = () => {
 const Home = () => {
   return (
     <div className="min-h-screen overflow-hidden bg-gradient-to-br from-violet-50 via-background to-rose-50 text-foreground transition-colors duration-300 dark:bg-gradient-to-br dark:from-slate-950 dark:via-slate-900 dark:to-violet-950">
-      <PublicNavbar />
-
       <main>
         <HeroSection />
         <FeaturesSection />
