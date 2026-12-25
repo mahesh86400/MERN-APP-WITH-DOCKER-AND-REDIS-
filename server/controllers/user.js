@@ -80,22 +80,47 @@ export const login = async (req, res) => {
   } catch (error) {}
 };
 
-
-export const logout=async(req,res)=>{
+export const logout = async (req, res) => {
   try {
     const isProduction = process.env.NODE_ENV === "production";
     const sameSite = isProduction ? "none" : "strict";
 
-    return res.status(200).cookie("token","",{
-      httpOnly: true,
-      sameSite,
-      secure: isProduction,
-      maxAge: 0,
-    }).json({
-      success:true ,
-      message:`User logout successfully`
-    })
+    return res
+      .status(200)
+      .cookie("token", "", {
+        httpOnly: true,
+        sameSite,
+        secure: isProduction,
+        maxAge: 0,
+      })
+      .json({
+        success: true,
+        message: `User logout successfully`,
+      });
   } catch (error) {
     console.log(error);
   }
-}
+};
+
+export const getCurrentUser = async (req, res) => {
+  try {
+    const user = await User.findById(req.id).select("fullName email");
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      user,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Could not load user",
+    });
+  }
+};
